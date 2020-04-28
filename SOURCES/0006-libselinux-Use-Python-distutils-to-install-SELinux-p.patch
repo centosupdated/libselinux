@@ -1,8 +1,8 @@
 From 67d490a38a319126f371eaf66a5fc922d7005b1f Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Thu, 16 May 2019 15:01:59 +0200
-Subject: [PATCH 6/6] libselinux: Use Python distutils to install SELinux
- python bindings
+Subject: [PATCH] libselinux: Use Python distutils to install SELinux python
+ bindings
 
 SWIG-4.0 changed its behavior so that it uses: from . import _selinux  which
 looks for _selinux module in the same directory as where __init__.py is -
@@ -173,5 +173,5 @@ index 00000000..b12e7869
 +    ],
 +)
 -- 
-2.22.0
+2.21.0
 

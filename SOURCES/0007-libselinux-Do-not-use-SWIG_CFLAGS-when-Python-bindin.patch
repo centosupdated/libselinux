@@ -1,8 +1,8 @@
 From 6ec8116ee64a25a0c5eb543f0b12ed25f1348c45 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Thu, 27 Jun 2019 11:17:13 +0200
-Subject: [PATCH 7/7] libselinux: Do not use SWIG_CFLAGS when Python bindings
- are built
+Subject: [PATCH] libselinux: Do not use SWIG_CFLAGS when Python bindings are
+ built
 
 Fixes:
 https://rpmdiff.engineering.redhat.com/run/410372/7/
@@ -40,5 +40,5 @@ index 826c830c..f64f23a8 100644
  rubywrap: all $(SWIGRUBYSO)
  
 -- 
-2.22.0
+2.21.0
 
