@@ -1,59 +1,22 @@
 %define ruby_inc %(pkg-config --cflags ruby)
-%define libsepolver 3.2-3
+%define libsepolver 3.3-1
 
 Summary: SELinux library and simple utilities
 Name: libselinux
-Version: 3.2
-Release: 6%{?dist}
+Version: 3.3
+Release: 1%{?dist}
 License: Public Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.2/libselinux-3.2.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/libselinux-3.3.tar.gz
 Source1: selinuxconlist.8
 Source2: selinuxdefcon.8
 Url: https://github.com/SELinuxProject/selinux/wiki
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N 3.2 -- libselinux
+# $ git format-patch -N 3.3 -- libselinux
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
-Patch0001: 0001-libselinux-do-not-duplicate-make-target-when-going-i.patch
-Patch0002: 0002-libselinux-selinux_check_passwd_access_internal-resp.patch
-Patch0003: 0003-libselinux-silence-Wstringop-overflow-warning-from-g.patch
-Patch0004: 0004-libselinux-sidtab_hash-do-not-discard-const-qualifie.patch
-Patch0005: 0005-libselinux-selinux_file_context_cmp-do-not-discard-c.patch
-Patch0006: 0006-libselinux-label_common-do-not-discard-const-qualifi.patch
-Patch0007: 0007-libselinux-Sha1Finalise-do-not-discard-const-qualifi.patch
-Patch0008: 0008-libselinux-sefcontext_compile-mark-local-variable-st.patch
-Patch0009: 0009-libselinux-avcstat-use-standard-length-modifier-for-.patch
-Patch0010: 0010-libselinux-selinux_restorecon-mark-local-variable-st.patch
-Patch0011: 0011-libselinux-selabel_get_digests_all_partial_matches-f.patch
-Patch0012: 0012-libselinux-getconlist-free-memory-on-multiple-level-.patch
-Patch0013: 0013-libselinux-exclude_non_seclabel_mounts-drop-unused-v.patch
-Patch0014: 0014-libselinux-context_new-drop-dead-assignment.patch
-Patch0015: 0015-libselinux-label_x-init-drop-dead-assignment.patch
-Patch0016: 0016-libselinux-label_media-init-drop-dead-assignment.patch
-Patch0017: 0017-libselinux-setexecfilecon-drop-dead-assignment.patch
-Patch0018: 0018-libselinux-getdefaultcon-free-memory-on-multiple-sam.patch
-Patch0019: 0019-libselinux-store_stem-do-not-free-possible-non-heap-.patch
-Patch0020: 0020-libselinux-matchmediacon-close-file-on-error.patch
-Patch0021: 0021-libselinux-init_selinux_config-free-resources-on-err.patch
-Patch0022: 0022-libselinux-label_file-init-do-not-pass-NULL-to-strdu.patch
-Patch0023: 0023-libselinux-matchpathcon-free-memory-on-realloc-failu.patch
-Patch0024: 0024-libselinux-label_db-db_init-open-file-with-CLOEXEC-m.patch
-Patch0025: 0025-libselinux-drop-redundant-casts-to-the-same-type.patch
-Patch0026: 0026-libselinux-sidtab_sid_stats-unify-parameter-name.patch
-Patch0027: 0027-libselinux-regex-unify-parameter-names.patch
-Patch0028: 0028-libselinux-label_file.c-fix-indent.patch
-Patch0029: 0029-libselinux-avc_destroy-3-closes-status-page.patch
-Patch0030: 0030-libselinux-make-selinux_status_open-3-reentrant.patch
-Patch0031: 0031-libselinux-do-not-use-status-page-fallback-mode-inte.patch
-Patch0032: 0032-libselinux-selinux_status_open-return-1-in-fallback-.patch
-Patch0033: 0033-libselinux-improve-getcon-3-man-page.patch
-Patch0034: 0034-libselinux-fix-typo.patch
-Patch0035: 0035-selinux.8-document-how-mount-flag-nosuid-affects-SEL.patch
-Patch0036: 0036-libselinux-utils-getseuser.c-fix-build-with-gcc-4.8.patch
-Patch0037: 0037-libselinux-silence-Wextra-semi-stmt-warning.patch
-Patch0038: 0038-sha1-sha256.patch
+Patch0001: 0001-Use-SHA-2-instead-of-SHA-1.patch
 # Patch list end
 BuildRequires: gcc make
 BuildRequires: ruby-devel ruby libsepol-static >= %{libsepolver} swig pcre2-devel xz-devel
@@ -250,6 +213,15 @@ rm -f %{buildroot}%{_mandir}/man8/togglesebool*
 %{ruby_vendorarchdir}/selinux.so
 
 %changelog
+* Fri Oct 22 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-1
+- SELinux userspace 3.3 release
+
+* Fri Oct  8 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc3.1
+- SELinux userspace 3.3-rc3 release
+
+* Wed Sep 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc2.1
+- SELinux userspace 3.3-rc2 release
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.2-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688

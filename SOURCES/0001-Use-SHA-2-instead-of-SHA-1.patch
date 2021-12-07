@@ -1,6 +1,6 @@
-From 697f19f787686e423f7e92ccbbdf29fb486791f0 Mon Sep 17 00:00:00 2001
+From ec1b147076345478636de763ce5d4e8daa69afd6 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
-Date: Fri, 30 Jul 2021 11:58:33 +0200
+Date: Fri, 30 Jul 2021 14:14:37 +0200
 Subject: [PATCH] Use SHA-2 instead of SHA-1
 
 The use of SHA-1 in RHEL9 is deprecated
@@ -191,10 +191,10 @@ index 52c40f018f51..674a5ed3a6f8 100644
  LABEL_BACKEND_ANDROID=y
  endif
 diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 56f499faef97..db5d7553aab2 100644
+index 2e28d0474d73..c1306c9979e7 100644
 --- a/libselinux/src/label_file.c
 +++ b/libselinux/src/label_file.c
-@@ -1002,7 +1002,7 @@ static struct spec *lookup_common(struct selabel_handle *rec,
+@@ -1005,7 +1005,7 @@ static struct spec *lookup_common(struct selabel_handle *rec,
  
  /*
   * Returns true if the digest of all partial matched contexts is the same as
@@ -203,7 +203,7 @@ index 56f499faef97..db5d7553aab2 100644
   * digest will always be returned. The caller must free any returned digests.
   */
  static bool get_digests_all_partial_matches(struct selabel_handle *rec,
-@@ -1011,39 +1011,39 @@ static bool get_digests_all_partial_matches(struct selabel_handle *rec,
+@@ -1014,39 +1014,39 @@ static bool get_digests_all_partial_matches(struct selabel_handle *rec,
  					    uint8_t **xattr_digest,
  					    size_t *digest_len)
  {
@@ -254,7 +254,7 @@ index 56f499faef97..db5d7553aab2 100644
  		return true;
  
  	return false;
-@@ -1063,22 +1063,22 @@ static bool hash_all_partial_matches(struct selabel_handle *rec, const char *key
+@@ -1066,22 +1066,22 @@ static bool hash_all_partial_matches(struct selabel_handle *rec, const char *key
  		return false;
  	}
  
@@ -351,7 +351,7 @@ index 94ed6e4273cb..f53d73b609ab 100644
  	digest->hashbuf = NULL;
  	return;
 diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
-index 999aa924ba32..10211a888cf6 100644
+index 04d956504952..100c77108a27 100644
 --- a/libselinux/src/selinux_restorecon.c
 +++ b/libselinux/src/selinux_restorecon.c
 @@ -37,7 +37,7 @@
@@ -391,7 +391,7 @@ index 999aa924ba32..10211a888cf6 100644
  
  	digest_result = match ? MATCH : NOMATCH;
  
-@@ -345,7 +345,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -344,7 +344,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  	/* Now add entries to link list. */
  	new_entry = malloc(sizeof(struct dir_xattr));
  	if (!new_entry) {
@@ -400,7 +400,7 @@ index 999aa924ba32..10211a888cf6 100644
  		goto oom;
  	}
  	new_entry->next = NULL;
-@@ -353,15 +353,15 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -352,15 +352,15 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  	new_entry->directory = strdup(directory);
  	if (!new_entry->directory) {
  		free(new_entry);
@@ -419,7 +419,7 @@ index 999aa924ba32..10211a888cf6 100644
  		goto oom;
  	}
  
-@@ -375,7 +375,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -374,7 +374,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  		dir_xattr_last = new_entry;
  	}
  
@@ -428,7 +428,7 @@ index 999aa924ba32..10211a888cf6 100644
  	return 0;
  
  oom:
-@@ -742,7 +742,7 @@ err:
+@@ -741,7 +741,7 @@ err:
  
  struct dir_hash_node {
  	char *path;
@@ -437,15 +437,15 @@ index 999aa924ba32..10211a888cf6 100644
  	struct dir_hash_node *next;
  };
  /*
-@@ -1085,7 +1085,7 @@ int selinux_restorecon(const char *pathname_orig,
+@@ -1091,7 +1091,7 @@ int selinux_restorecon(const char *pathname_orig,
  			if (setxattr(current->path,
  			    RESTORECON_PARTIAL_MATCH_DIGEST,
  			    current->digest,
 -			    SHA1_HASH_SIZE, 0) < 0) {
 +			    SHA256_HASH_SIZE, 0) < 0) {
  				selinux_log(SELINUX_ERROR,
- 					    "setxattr failed: %s: %s\n",
- 					    current->path,
+ 					    "setxattr failed: %s: %m\n",
+ 					    current->path);
 diff --git a/libselinux/src/sha1.c b/libselinux/src/sha1.c
 deleted file mode 100644
 index a848467785f3..000000000000
