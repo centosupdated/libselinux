@@ -1,30 +1,23 @@
 %define ruby_inc %(pkg-config --cflags ruby)
-%define libsepolver 3.3-1
+%define libsepolver 3.4-1
 
 Summary: SELinux library and simple utilities
 Name: libselinux
-Version: 3.3
-Release: 2%{?dist}
+Version: 3.4
+Release: 3%{?dist}
 License: Public Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/libselinux-3.3.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.4/libselinux-3.4.tar.gz
 Source1: selinuxconlist.8
 Source2: selinuxdefcon.8
 Url: https://github.com/SELinuxProject/selinux/wiki
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N 3.3 -- libselinux
+# $ git format-patch -N 3.4 -- libselinux
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 Patch0001: 0001-Use-SHA-2-instead-of-SHA-1.patch
-Patch0002: 0002-label_file-fix-a-data-race.patch
-Patch0003: 0003-selinux_restorecon-simplify-fl_head-allocation-by-us.patch
-Patch0004: 0004-selinux_restorecon-protect-file_spec-list-with-a-mut.patch
-Patch0005: 0005-libselinux-make-selinux_log-thread-safe.patch
-Patch0006: 0006-libselinux-make-is_context_customizable-thread-safe.patch
-Patch0007: 0007-selinux_restorecon-add-a-global-mutex-to-synchronize.patch
-Patch0008: 0008-selinux_restorecon-introduce-selinux_restorecon_para.patch
-Patch0009: 0009-libselinux-Fix-selinux_restorecon_parallel-symbol-ve.patch
+Patch0002: 0002-Revert-libselinux-restorecon-pin-file-to-avoid-TOCTO.patch
 # Patch list end
 BuildRequires: gcc make
 BuildRequires: ruby-devel ruby libsepol-static >= %{libsepolver} swig pcre2-devel xz-devel
@@ -221,6 +214,15 @@ rm -f %{buildroot}%{_mandir}/man8/togglesebool*
 %{ruby_vendorarchdir}/selinux.so
 
 %changelog
+* Mon Jul 18 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-3
+- Drop SHA-1 from selinux_restorecon.3
+
+* Tue May 31 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-2
+- Revert "libselinux: restorecon: pin file to avoid TOCTOU issues"
+
+* Thu May 19 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-1
+- SELinux userspace 3.4 release
+
 * Mon Nov 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-2
 - Introduce selinux_restorecon_parallel(3)
 
